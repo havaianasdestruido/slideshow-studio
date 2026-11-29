@@ -66,8 +66,10 @@ public partial class Form1 : Form
     }
     private void ShowImage(string path)
     {
-        try { var bmp = new Bitmap(path); pbPreview.Image = bmp; }
+        var old = pbPreview.Image;
+        try { pbPreview.Image = new Bitmap(path); }
         catch { pbPreview.Image = null; }
+        old?.Dispose();
     }
     private void ExportSequence()
     {
