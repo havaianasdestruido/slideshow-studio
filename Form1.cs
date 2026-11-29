@@ -17,7 +17,7 @@ public partial class Form1 : Form
     private PictureBox pbPreview = new() { SizeMode = PictureBoxSizeMode.Zoom, BackColor = Color.Black };
     private List<string> files = new();
     private int previewIndex = 0;
-    private Timer previewTimer;
+    private Timer? previewTimer;
     public Form1()
     {
         InitializeComponent();
@@ -59,8 +59,12 @@ public partial class Form1 : Form
     {
         if (files.Count == 0) return;
         previewIndex = 0;
-        previewTimer = new Timer { Interval = (int)nudTime.Value * 1000 };
-        previewTimer.Tick += (s,e)=>{ previewIndex = (previewIndex+1)%files.Count; ShowImage(files[previewIndex]); };
+        if (previewTimer == null)
+        {
+            previewTimer = new Timer();
+            previewTimer.Tick += (s,e)=>{ previewIndex = (previewIndex+1)%files.Count; ShowImage(files[previewIndex]); };
+        }
+        previewTimer.Interval = (int)nudTime.Value * 1000;
         ShowImage(files[previewIndex]);
         previewTimer.Start();
     }
