@@ -582,10 +582,9 @@ public sealed class MainForm : Form
     private void ShowFrame(long ms)
     {
         if (_renderer is null) return;
-        using var frame = _renderer.RenderFrameAt(ms);
-        var small = new Bitmap(frame, _preview.Width > 0 ? _preview.Width : 320, _preview.Height > 0 ? _preview.Height : 240);
+        var frame = _renderer.RenderFrameAt(ms);
         var old = _preview.Image;
-        _preview.Image = small;
+        _preview.Image = frame;
         old?.Dispose();
         _timeLabel.Text = $"{ms / 1000.0:F1}s / {_renderer.TotalDurationMs / 1000.0:F1}s";
     }
