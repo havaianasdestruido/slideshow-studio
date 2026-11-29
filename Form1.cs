@@ -84,7 +84,7 @@ public partial class Form1 : Form
         Directory.CreateDirectory(outDir);
         for (int i=0;i<files.Count;i++)
         {
-            var bmp = new Bitmap(files[i]);
+            using var bmp = new Bitmap(files[i]);
             var fn = Path.Combine(outDir, $"slide{(i+1):D3}.png");
             bmp.Save(fn, System.Drawing.Imaging.ImageFormat.Png);
         }
